@@ -1,0 +1,44 @@
+project: Electricity Grid Failure & Outage Prediction
+operator: Nigerian Distribution Companies (DisCos)
+
+discos:
+  - Eko DisCo
+  - Ikeja DisCo
+  - Abuja DisCo
+  - Ibadan DisCo
+  - Enugu DisCo
+  - Kano DisCo
+
+model:
+  algorithm: XGBoost
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  test_size: 0.2
+  random_state: 42
+
+failure_thresholds:
+  high_risk: 0.70
+  medium_risk: 0.40
+
+weather_features:
+  - temperature_c
+  - humidity_pct
+  - wind_speed_kmh
+  - rainfall_mm
+  - lightning_index
+
+grid_features:
+  - transformer_age_years
+  - line_length_km
+  - load_factor
+  - voltage_kv
+  - fault_history_count
+  - vegetation_encroachment_m
+  - last_maintenance_days
+
+output:
+  failure_map: "outputs/grid_failure_map.html"
+  prediction_report: "outputs/failure_predictions.csv"
+  maintenance_schedule: "outputs/maintenance_schedule.csv"
+  risk_chart: "outputs/risk_distribution.png"
