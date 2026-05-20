@@ -1,50 +1,79 @@
 # Electricity Grid Failure & Outage Prediction
 
-Power grid maps + weather data + population demand + historical outages fed into XGBoost to predict failure points across Nigerian Distribution Companies (DisCos). Generates automated maintenance schedules to reduce downtime.
+[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+GIS + ML platform predicting power grid failure points across Nigerian Distribution Companies (DisCos) — enabling proactive maintenance to reduce unplanned outages and improve SAIDI/SAIFI scores.
+
+---
+
+## Problem Statement
+
+Nigeria's electricity grid suffers chronic failures affecting 220 million people. DisCos deploy maintenance reactively — after faults occur. This system predicts failure probability per asset up to 90 days ahead, automating priority maintenance scheduling.
+
+---
 
 ## Features
-- Asset-level failure probability scoring
-- Risk classification (High / Medium / Low)
-- DisCo-level risk comparison dashboard
-- Automated maintenance priority scheduling
-- Interactive dark-theme grid failure map (Folium)
+
+| Feature | Description |
+|---------|-------------|
+| Asset-level Failure Scoring | XGBoost probability score per transformer/feeder |
+| Risk Classification | High / Medium / Low tier labelling |
+| DisCo Comparison Dashboard | Risk breakdown across all 11 Nigerian DisCos |
+| Maintenance Scheduler | Auto-prioritised work orders by risk score |
+| Interactive Failure Map | Dark-theme Folium map with risk intensity layer |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Machine Learning | XGBoost, scikit-learn |
+| Geospatial | GeoPandas, Folium |
+| Data | pandas, NumPy |
+| Visualisation | Matplotlib, Seaborn, Plotly |
+
+---
 
 ## Project Structure
+
 ```
 electricity-grid-failure/
 ├── src/
-│   ├── data_loader.py     # Grid asset and weather data generation
+│   ├── data_loader.py     # Grid asset and weather data ingestion
 │   ├── model.py           # XGBoost training, prediction, maintenance scheduling
 │   └── visualize.py       # Failure map, risk charts
 ├── data/raw/              # Grid topology, outage logs, weather data
 ├── models/                # Saved XGBoost model
-├── outputs/               # Maps, predictions, maintenance schedule
-├── config.yaml
-├── main.py
+├── config.yaml            # Model parameters, risk thresholds
+├── main.py                # Pipeline entry point
 └── requirements.txt
 ```
 
-## Setup
+---
+
+## Quick Start
+
 ```bash
-python -m venv venv
-source venv/bin/activate
+git clone https://github.com/Momahmoses/electricity-grid-failure.git
+cd electricity-grid-failure
 pip install -r requirements.txt
 python main.py
 ```
 
-## Data Sources
-| Layer | Source |
-|-------|--------|
-| Grid topology | NERC / DisCo asset registers |
-| Outage logs | NERC Quarterly Reports |
-| Weather | Nigeria Met Service / ERA5 |
-| Population | WorldPop Nigeria |
+---
 
-## Output
-- `outputs/grid_failure_map.html` — interactive high-risk asset map
-- `outputs/failure_predictions.csv` — per-asset failure probabilities
-- `outputs/maintenance_schedule.csv` — ranked maintenance actions
-- `outputs/risk_distribution.png` — risk by DisCo chart
+## Data Sources
+
+- NERC/NEPA grid topology and fault history logs
+- TCN transmission line metadata
+- NIMET weather station data (temperature, humidity, rainfall)
+- DisCo asset registers (transformer age, capacity, load factor)
+
+---
 
 ## Author
-MOMAH MOSES .C.
+
+**Momah Moses** — Geospatial AI Engineer & Data Scientist
+[GitHub](https://github.com/Momahmoses) · [Portfolio](https://momahmoses-ng-gis-portfolio.hf.space)
