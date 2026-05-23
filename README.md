@@ -3,13 +3,13 @@
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-GIS + ML platform predicting power grid failure points across Nigerian Distribution Companies (DisCos) — enabling proactive maintenance to reduce unplanned outages and improve SAIDI/SAIFI scores.
+GIS + ML platform predicting power grid failure points across Nigerian Distribution Companies (DisCos), enabling proactive maintenance to reduce unplanned outages and improve SAIDI/SAIFI scores.
 
 ---
 
 ## Problem Statement
 
-Nigeria's electricity grid suffers chronic failures affecting 220 million people. DisCos deploy maintenance reactively — after faults occur. This system predicts failure probability per asset up to 90 days ahead, automating priority maintenance scheduling.
+Nigeria's electricity grid suffers chronic failures affecting 220 million people. DisCos deploy maintenance reactively, after faults occur. This system predicts failure probability per asset up to 90 days ahead, automating priority maintenance scheduling.
 
 ---
 
@@ -75,5 +75,5 @@ python main.py
 
 ## Author
 
-**Momah Moses** — Geospatial AI Engineer & Data Scientist
+**Momah Moses**, Geospatial AI Engineer & Data Scientist
 [GitHub](https://github.com/Momahmoses) · [Portfolio](https://momahmoses-ng-gis-portfolio.hf.space)
